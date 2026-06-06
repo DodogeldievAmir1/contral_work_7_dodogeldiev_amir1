@@ -70,5 +70,89 @@
     "updated_at": "2026-06-06T07:41:57.449Z",
     "status": "active"
   }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 13,
+  "fields": {
+    "author_name": "Author test",
+    "author_email": "test@mail.com",
+    "text": "Test 3 etap",
+    "created_at": "2026-06-06T09:23:40.798Z",
+    "updated_at": "2026-06-06T09:23:40.798Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 14,
+  "fields": {
+    "author_name": "Amir1",
+    "author_email": "Amir1@mail.ru",
+    "text": "Lorem ipsum girjneo4hguljut4ernhbjiuwsertbghljwrebnl ijkwanerblkjwrena htjblre tbjwnrltikjbnrwslbntr\r\nrtbjnuwertilbnwsrjhitbnwhjtlwrb\r\nbtiwbmtiwr",
+    "created_at": "2026-06-06T09:27:12.017Z",
+    "updated_at": "2026-06-06T09:27:12.017Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 15,
+  "fields": {
+    "author_name": "Beksultan",
+    "author_email": "beks_kg@gmail.com",
+    "text": "Test description vkearfnopgbvnewipjbn\r\nrgijeqoprghjuiqewrtbhgoiulwer\r\ngrojiewkg\r\ngrtgrt\r\ngrgr\r\ngeruiohgoiuqjewhrpgiuqehrigpouhqeripughpoiqewruhtgiuhertgpiuobnewiugbneribniuernbiu",
+    "created_at": "2026-06-06T10:01:33.511Z",
+    "updated_at": "2026-06-06T10:01:33.511Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 16,
+  "fields": {
+    "author_name": "Aleksandr Pushkin",
+    "author_email": "run_and_gun@tratatata.com",
+    "text": "fdghrethrtjkfdrhbgqiuhjebroiuehrbljhkgivbeoiuyrbnglekhjrfbvouiyhewrn ljhbvoeuarfnbbvj elkh bfrniejqwr bvlijhoeanrkgjhvbnuiheforjgbneq jduhfb vnliejrwkhbgviuhern;jgbpiuearhuj394865t392y5629834759082374908572349857230984759823749580723409857293847590827349857239084579028347yutiowueprhgjerfngvkjdsafhbnvjewrnipvbhnsejrfgnpiuarjhfng;kjolbasewrpoighnjfgopihgbujwertop[ikjghbnmoseirtfjghbo[riksentfgoihbp[w4j5t634985768903475690834jhrgjkbnsfpiojubnpsadiuor8yu4t6829yu56924385hgjnpiaseuhfrg083hy45nk;jl6r",
+    "created_at": "2026-06-06T10:04:04.780Z",
+    "updated_at": "2026-06-06T10:04:04.780Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 17,
+  "fields": {
+    "author_name": "Aleksandr Pushkin",
+    "author_email": "run_and_gun@tratatata.com",
+    "text": "tttttttttteeeeeeeeeeest1",
+    "created_at": "2026-06-06T10:51:36.237Z",
+    "updated_at": "2026-06-06T12:08:58.196Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 20,
+  "fields": {
+    "author_name": "Aleksandr Pushkin",
+    "author_email": "run_and_gun@tratatata.com",
+    "text": "CR_7",
+    "created_at": "2026-06-06T10:53:01.189Z",
+    "updated_at": "2026-06-06T10:53:01.189Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guest_book.guestbook",
+  "pk": 22,
+  "fields": {
+    "author_name": "Ivanov",
+    "author_email": "Kelmaga@mail.ru",
+    "text": "werqwerqwerqwe",
+    "created_at": "2026-06-06T14:23:23.110Z",
+    "updated_at": "2026-06-06T14:23:59.730Z",
+    "status": "active"
+  }
 }
 ]
