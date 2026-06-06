@@ -5,13 +5,18 @@ from .forms import GuestBookForm, SearchForm
 from .models import GuestBook
 
 def home_page(request):
-    guest_books = GuestBook.objects.filter(status='active').order_by('-created_at')
     search_form = SearchForm(request.GET)
-    form = GuestBookForm()
-    if form.is_valid():
-        author_name = form.cleaned_data['author_name']
-        if author_name:
-            guest_books = guest_books.filter(author_name=author_name)
+    guest_books = GuestBook.objects.filter(status='active').order_by('-created_at')
+    author_name = request.GET.get('author_name')
+    if author_name:
+        guest_books = guest_books.filter(author_name=author_name)
+    if request.method == 'POST':
+        form = GuestBookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = GuestBookForm()
     context = {'guest_books': guest_books, 'search_form': search_form, 'form': form}
     return render(request, 'guest_book/index.html', context)
 def create_entry(request):
