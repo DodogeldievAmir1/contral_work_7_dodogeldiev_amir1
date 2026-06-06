@@ -1,0 +1,10 @@
+<form method="post" action="{% url 'create' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="d-flex justify-content-between mt-3">
+        <a href="{% url 'home' %}" class="btn btn-secondary"> Назад </a>
+        <button type="submit" class="btn btn-warning fw-semibold">
+            <i class="fa-solid fa-paper-plane me-1"></i>Отправить
+        </button>
+    </div>
+</form>
