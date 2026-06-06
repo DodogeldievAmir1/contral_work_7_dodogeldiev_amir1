@@ -1,0 +1,42 @@
+{% extends 'guest_book/base.html' %}
+{% load static %}
+
+{% block title %}Гостевая книга — Главная{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Гостевая книга</h1>
+
+{% if guest_books %}
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        {% for entry in guest_books %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border {% if entry.status == 'blocked' %}border-danger{% endif %}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                        <div>
+                            <span class="fw-semibold">{{ entry.author_name }}</span>
+                            <span class="text-muted ms-2 small">({{ entry.author_email }})</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            {% if entry.status == 'blocked' %}
+                                <span class="badge bg-danger"><i class="fa-solid fa-ban me-1"></i>Заблокировано</span>
+                            {% else %}
+                                <span class="badge bg-success"><i class="fa-solid fa-circle-check me-1"></i>Активно</span>
+                            {% endif %}
+                            <a href="#" class="btn btn-sm btn-outline-primary" title="Редактировать"><i class="fa-solid fa-pen"></i></a>
+                            <a href="#" class="btn btn-sm btn-outline-danger" title="Удалить"><i class="fa-solid fa-trash"></i></a>
+                        </div>
+                    </div>
+                    <p class="mb-0 text-secondary">{{ entry.text }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center text-muted py-5">
+        <i class="fa-regular fa-note-sticky fa-3x mb-3 d-block"></i>
+        <p>Записей пока нет. Будьте первым!</p>
+    </div>
+{% endif %}
+{% endblock %}
