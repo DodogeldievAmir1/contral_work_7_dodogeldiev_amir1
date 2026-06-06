@@ -1,4 +1,5 @@
-from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import GuestBookForm
 from .models import GuestBook
@@ -16,3 +17,28 @@ def create_entry(request):
     else:
         form = GuestBookForm()
     return render(request, 'guest_book/create.html', {'form': form})
+
+def update_entry(request, pk):
+    guest_book = get_object_or_404(GuestBook, pk=pk)
+    if request.method == 'POST':
+        form = GuestBookForm(request.POST, instance=guest_book)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = GuestBookForm(instance=guest_book)
+    return render(request, 'guest_book/create.html', {'form': form})
+
+def delete_entry(request, pk):
+    guest_book = get_object_or_404(GuestBook, pk=pk)
+    if request.method == 'POST':
+        email = request.POST.get('email', '').strip()
+        if not email:
+            messages.error(request, 'Email обязателен для заполнения!')
+            return render(request, 'guest_book/delete.html', {'guest_book': guest_book})
+        if email != guest_book.author_email:
+            messages.error(request, 'Email введён неверно!')
+            return render(request, 'guest_book/delete.html', {'guest_book': guest_book})
+        guest_book.delete()
+        return redirect('home')
+    return render(request, 'guest_book/delete.html', {'guest_book': guest_book})
