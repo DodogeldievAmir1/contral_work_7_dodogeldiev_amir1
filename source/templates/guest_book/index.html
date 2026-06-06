@@ -5,7 +5,7 @@
 
 {% if guest_books %}
     <div>{% include 'partial/search_form.html' %}</div>
-    <div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
         {% for entry in guest_books %}
         <div class="col">
             <div class="card h-100 shadow-sm border {% if entry.status == 'blocked' %}border-danger{% endif %}">
@@ -39,4 +39,11 @@
         <p>Записей пока нет. Будьте первым!</p>
     </div>
 {% endif %}
+    <div class="d-flex justify-content-center">
+        <div class="card" style="width: 35rem;">
+            <div class="card-body">
+                {% include 'partial/guest_book_form.html' %}
+            </div>
+        </div>
+    </div>
 {% endblock %}
