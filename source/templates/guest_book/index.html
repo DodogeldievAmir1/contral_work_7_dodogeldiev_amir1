@@ -4,6 +4,7 @@
 <h1 class="h3 fw-bold mb-4">Гостевая книга</h1>
 
 {% if guest_books %}
+    <div>{% include 'partial/search_form.html' %}</div>
     <div class="row row-cols-1 row-cols-md-3 g-3">
         {% for entry in guest_books %}
         <div class="col">

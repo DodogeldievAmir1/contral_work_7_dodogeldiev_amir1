@@ -1,12 +1,17 @@
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
 
-from .forms import GuestBookForm
+from .forms import GuestBookForm, SearchForm
 from .models import GuestBook
 
 def home_page(request):
+    form = SearchForm(request.GET)
     guest_books = GuestBook.objects.filter(status='active').order_by('-created_at')
-    context = {'guest_books': guest_books}
+    if form.is_valid():
+        author_name = form.cleaned_data['author_name']
+        if author_name:
+            guest_books = guest_books.filter(author_name=author_name)
+    context = {'guest_books': guest_books, 'search_form': form}
     return render(request, 'guest_book/index.html', context)
 def create_entry(request):
     if request.method == 'POST':
